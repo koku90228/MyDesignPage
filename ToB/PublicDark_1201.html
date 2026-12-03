@@ -85,6 +85,21 @@ tbody tr:nth-child(even) td{background:#FCFCFE}
 .ritem .chip.online{background:var(--green-soft);color:var(--green)}
 .ritem .chip.offline{background:#EDEFF2;color:#7A8490}
 .ritem p{font-size:13px;color:var(--sub)}
+/* ===== Bonus ladder ===== */
+.bonus-pair{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:900px){.bonus-pair{grid-template-columns:1fr 1fr}}
+.bonus{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.bonus-head{margin-bottom:14px}
+.bonus-title{font-size:16px;font-weight:800}
+.bonus-sub{font-size:12.5px;color:var(--sub);margin-top:4px}
+.bonus-table-wrap{overflow-x:auto}
+.bonus-table{width:100%;border-collapse:collapse;min-width:360px}
+.bonus-table th{background:var(--gold-soft);color:var(--brand-deep);font-size:13px;font-weight:700;text-align:left;padding:10px 16px;border:1px solid #EEDFA6}
+.bonus-table th.br{text-align:right}
+.bonus-table td{padding:10px 16px;border:1px solid #EEDFA6;font-size:14px;color:var(--ink-2)}
+.bonus-table tbody tr:nth-child(even) td{background:#FFFDF7}
+.bonus-table td.br{text-align:right;font-weight:800;color:var(--brand-deep);font-size:15px;white-space:nowrap}
+.bonus-note{margin-top:12px;font-size:12px;color:var(--faint)}
 /* ===== Footer ===== */
 footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--faint);font-size:12.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
@@ -116,14 +131,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
       <div class="tier">
         <span class="tag" data-i18n="tag_sales">對外銷售</span>
         <div class="name" data-i18n="t1_name">團隊版</div>
-        <div class="role" data-i18n="t1_role">團隊自用 · 入門首選</div>
+        <div class="role" data-i18n="t1_role">團隊資源共享</div>
         <div class="price" data-i18n="t1_price">預存 <b>2,000</b> 美元</div>
-        <div class="lead-txt" data-i18n="t1_lead">最低啟動成本，五類創作工具全開，滿足自建團隊統一管理成員與積分。</div>
+        <div class="lead-txt" data-i18n="t1_lead">團隊協作創作，統一管理成員與積分。</div>
         <ul class="kpts">
-          <li><span class="y">✓</span><span data-i18n="t1_k1">線上充值單次 400 美元起；轉賬充值單次 1,000 美元起</span></li>
-          <li><span class="y">✓</span><span data-i18n="t1_k4">大額充值加贈（數字錢包轉賬）</span></li>
+          <li><span class="y">✓</span><span data-i18n="t1_k4">大額充值贈送積分</span></li>
           <li><span class="y">✓</span><span data-i18n="t1_k2">團隊管理員 1 人 · 成員 10 人</span></li>
-          <li><span class="n">—</span><span data-i18n="t1_k3">關聯團隊 0 · 無管理後台</span></li>
         </ul>
       </div>
       <div class="tier">
@@ -131,34 +144,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
         <div class="name" data-i18n="t2_name">代理商</div>
         <div class="role" data-i18n="t2_role">代理分銷 · 成長進階</div>
         <div class="price" data-i18n="t2_price">代理費 <b>2,000</b> 美元（不可退）<br>首次預充 <b>5,000</b> 美元積分</div>
-        <div class="lead-txt" data-i18n="t2_lead">在團隊版基礎上解鎖代理商管理員與管理後台，可建立並管理關聯團隊。</div>
+        <div class="lead-txt" data-i18n="t2_lead">提供代理大師工坊與模板市場，可建立並管理關聯團隊。</div>
         <ul class="kpts">
-          <li><span class="y">✓</span><span data-i18n="t2_k1">累計充值加贈 + 大額充值加贈（數字錢包轉賬）</span></li>
-          <li><span class="y">✓</span><span data-i18n="t2_k2">代理商管理員 1 人 · 管理後台</span></li>
-          <li><span class="n">—</span><span data-i18n="t2_k3">不支援線上充值</span></li>
+          <li><span class="y">✓</span><span data-i18n="t2_k1">累計充值達標送積分</span></li>
+          <li><span class="y">✓</span><span data-i18n="t2_k1b">大額充值贈送積分</span></li>
+          <li><span class="y">✓</span><span data-i18n="t2_k2">後台管理關聯團隊</span></li>
         </ul>
       </div>
       <div class="tier">
         <span class="tag" data-i18n="tag_sales3">對外銷售</span>
         <div class="name" data-i18n="t3_name">CPS推廣</div>
         <div class="role" data-i18n="t3_role">專屬推廣碼 · 專屬推廣鏈結</div>
-        <div class="price" data-i18n="t3_price">垂直大V · 行業KOL</div>
+        <div class="price" data-i18n="t3_price">垂直<b>大V</b> · 行業<b>KOL</b></div>
         <div class="lead-txt" data-i18n="t3_lead">配發專屬推廣碼，享專屬空間內累計充值激勵。</div>
         <ul class="kpts">
-          <li><span class="y">✓</span><span data-i18n="t3_k1">支援線上充值 · 空間內激勵</span></li>
           <li><span class="y">✓</span><span data-i18n="t3_k2">專屬創作空間 · 用戶管理</span></li>
         </ul>
       </div>
       <div class="tier">
         <span class="tag" data-i18n="tag_sales4">對外銷售</span>
         <div class="name" data-i18n="t4_name">小白片場聯運</div>
-        <div class="role" data-i18n="t4_role">流量聯運 · 一事一議</div>
-        <div class="price" data-i18n="t4_price">合作方式具體商議</div>
-        <div class="lead-txt" data-i18n="t4_lead">圍繞小白片場與創意出片工具開展聯運合作，需具備現成對口用戶羣與流量，合作模式一事一議。</div>
+        <div class="role" data-i18n="t4_role">流量聯運</div>
+        <div class="price" data-i18n="t4_price">需現成對口用戶羣與流量<br>合作方式具體商議</div>
+        <div class="lead-txt" data-i18n="t4_lead">圍繞小白片場與創意出片工具開展聯運合作。</div>
         <ul class="kpts">
           <li><span class="y">✓</span><span data-i18n="t4_k1">創作工具：小白片場 + 創意出片</span></li>
-          <li><span class="y">✓</span><span data-i18n="t4_k2">需現成對口用戶羣與流量</span></li>
-          <li><span class="n">—</span><span data-i18n="t4_k3">合作方式具體商議</span></li>
+          <li><span class="y">✓</span><span data-i18n="t4_k3">合作方式具體商議</span></li>
         </ul>
       </div>
     </div>
@@ -179,10 +190,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
         <thead>
           <tr>
             <th data-i18n="th_benefit">權益項</th>
-            <th><span data-i18n="th_t1">團隊版</span><span class="t" data-i18n="th_t1_sub">預存 2,000 美元</span></th>
-            <th><span data-i18n="th_t2">代理商</span><span class="t" data-i18n="th_t2_sub">代理費 2,000＋預充 5,000 美元</span></th>
-            <th><span data-i18n="th_t3">CPS推廣</span><span class="t" data-i18n="th_t3_sub">X 帳號 3萬粉絲</span></th>
-            <th><span data-i18n="th_t4">小白片場聯運</span><span class="t" data-i18n="th_t4_sub">合作方式具體商議</span></th>
+            <th><span data-i18n="th_t1">團隊版</span></th>
+            <th><span data-i18n="th_t2">代理商</span></th>
+            <th><span data-i18n="th_t3">CPS推廣</span></th>
+            <th><span data-i18n="th_t4">小白片場聯運</span></th>
           </tr>
         </thead>
         <tbody>
@@ -191,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
             <td><span class="mk y"><i data-i18n="r_qual_1">預存 2,000 美元</i></span></td>
             <td><span class="mk y"><i data-i18n="r_qual_2">代理費 2,000 美元（不可退）<br>首次預充 5,000 美元積分</i></span></td>
             <td><span class="mk y"><i data-i18n="r_qual_3">開通 X 帳號、3萬粉絲、屬性對口</i></span></td>
-            <td data-i18n="r_qual_4">合作方式具體商議<br>需現成對口用戶羣與流量</td>
+            <td data-i18n="r_qual_4">需現成對口用戶羣與流量<br>合作方式具體商議</td>
           </tr>
           <tr>
             <td class="k" data-i18n="r_thresh">充值門檻</td>
@@ -201,16 +212,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
             <td data-i18n="r_thresh_4">合作方式具體商議</td>
           </tr>
           <tr>
-            <td class="k" data-i18n="r_online">線上充值</td>
-            <td><span class="mk y"><i data-i18n="yes_support">支援</i></span></td>
-            <td><span class="mk n"></span></td>
-            <td><span class="mk y"><i data-i18n="yes_support2">支援</i></span></td>
-            <td><span class="mk n"></span></td>
-          </tr>
-          <tr>
             <td class="k" data-i18n="r_bonus">加贈激勵</td>
-            <td><span class="mk y"><i data-i18n="r_bonus_1">大額充值加贈（數字錢包轉賬）</i></span></td>
-            <td><span class="mk y"><i data-i18n="r_bonus_2">累計充值激勵 + 大額充值加贈（數字錢包轉賬）</i></span></td>
+            <td><span class="mk y"><i data-i18n="r_bonus_1">大額充值贈送積分</i></span></td>
+            <td><span class="mk y"><i data-i18n="r_bonus_2">累計充值達標送積分<br>大額充值贈送積分</i></span></td>
             <td><span class="mk y"><i data-i18n="r_bonus_3">空間內累計充值激勵</i></span></td>
             <td><span class="mk n"></span></td>
           </tr>
@@ -222,16 +226,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
             <td><div class="td-inner"><span class="mk y"><i data-i18n="tool_5">小白片場</i></span><span class="mk y"><i data-i18n="tool_4">創意出片</i></span></div></td>
           </tr>
           <tr>
-            <td class="k" data-i18n="r_tadmin">團隊管理員</td>
+            <td class="k" data-i18n="r_aadmin">代理商管理員</td>
+            <td><span class="mk n"></span></td>
             <td data-i18n="one_person">1 人</td>
-            <td data-i18n="one_person2">1 人</td>
             <td><span class="mk n"></span></td>
             <td><span class="mk n"></span></td>
           </tr>
           <tr>
-            <td class="k" data-i18n="r_aadmin">代理商管理員</td>
-            <td><span class="mk n"></span></td>
+            <td class="k" data-i18n="r_tadmin">團隊管理員</td>
             <td data-i18n="one_person">1 人</td>
+            <td data-i18n="one_person2">1 人</td>
             <td><span class="mk n"></span></td>
             <td><span class="mk n"></span></td>
           </tr>
@@ -266,7 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
         </tbody>
       </table>
     </div>
-    <div class="note" data-i18n="note"><b>提示：</b>關聯團隊均不支援線上充值。各項金額、門檻與權益以平台最新商務政策及正式合作條款為準。</div>
+    <div class="note" data-i18n="note"><b>提示：</b>關聯團隊均不支持線上充值。各項金額、門檻與權益以平台最新商務政策及正式合作條款為準。</div>
   </div>
 </section>
 
@@ -275,28 +279,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
   <div class="wrap">
     <div class="kicker" data-i18n="s3_kicker">充值與積分</div>
     <h2 class="sec" data-i18n="s3_sec">創作積分充值說明</h2>
-    <p class="sub" data-i18n="s3_sub">各檔充值方式與激勵不同，核心差異在是否支援線上充值及加贈制度。</p>
-    <div class="rgrid">
-      <div class="ritem">
-        <div class="rn" data-i18n="t1_name">團隊版</div>
-        <div class="rl"><span class="chip online" data-i18n="chip_online">線上充值</span><span class="chip" data-i18n="chip_400">單次 400 美元起</span><span class="chip offline" data-i18n="chip_transfer">轉賬充值</span><span class="chip" data-i18n="chip_1000">單次 1000 美元起</span><span class="chip" data-i18n="chip_big">大額充值加贈</span></div>
-        <p data-i18n="r1_desc">支援線上充值（單次 400 美元起）與轉賬充值（單次 1,000 美元起）。</p>
+    <div class="bonus-pair">
+    <div class="bonus">
+      <div class="bonus-head">
+        <div class="bonus-title" data-i18n="bonus_title">大額充值贈送積分</div>
+        <div class="bonus-sub" data-i18n="bonus_sub">充值額達到對應檔次，即按該檔比例贈送積分。</div>
       </div>
-      <div class="ritem">
-        <div class="rn" data-i18n="t2_name">代理商</div>
-        <div class="rl"><span class="chip offline" data-i18n="chip_offline">轉賬充值</span><span class="chip" data-i18n="chip_1000">單次 1000 美元起</span><span class="chip" data-i18n="chip_bonus">累計充值加贈</span><span class="chip" data-i18n="chip_big">大額充值加贈</span></div>
-        <p data-i18n="r2_desc">轉賬充值單次 1,000 美元起，不支援線上充值；享累計充值加贈與大額充值加贈（數字錢包轉賬）。</p>
+      <div class="bonus-table-wrap">
+        <table class="bonus-table">
+          <thead>
+            <tr><th data-i18n="bh_amt">充值額度（美元）</th><th class="br" data-i18n="bh_rate">贈送比例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>US$1,000</td><td class="br">2%</td></tr>
+            <tr><td>US$5,000</td><td class="br">5%</td></tr>
+            <tr><td>US$10,000</td><td class="br">8%</td></tr>
+            <tr><td>US$20,000</td><td class="br">10%</td></tr>
+            <tr><td>US$50,000</td><td class="br">12%</td></tr>
+            <tr><td>US$100,000</td><td class="br">15%</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="ritem">
-        <div class="rn" data-i18n="t3_name">CPS推廣</div>
-        <div class="rl"><span class="chip online" data-i18n="chip_online2">線上充值</span><span class="chip" data-i18n="chip_inspace">空間內累計充值激勵</span></div>
-        <p data-i18n="r3_desc">支援線上充值，專屬創作空間內享累計充值激勵制度。</p>
+      <div class="bonus-note" data-i18n="bonus_note">註：比例按充值額達到的最高檔次計算，具體以正式合作條款為準。</div>
+    </div>
+    <div class="bonus">
+      <div class="bonus-head">
+        <div class="bonus-title" data-i18n="c_title">代理商累計充值達標送積分</div>
+        <div class="bonus-sub" data-i18n="c_sub">代理商累計充值總額達到對應檔次，即按該檔比例贈送積分。</div>
       </div>
-      <div class="ritem">
-        <div class="rn" data-i18n="t4_name">小白片場聯運</div>
-        <div class="rl"><span class="chip offline" data-i18n="chip_negotiate">具體商議</span><span class="chip offline" data-i18n="chip_audience">現成對口用戶羣與流量</span><span class="chip" data-i18n="chip_studio">小白片場 + 創意出片</span></div>
-        <p data-i18n="r4_desc">合作方式具體商議；需具備現成對口用戶羣與流量，開放小白片場與創意出片工具。</p>
+      <div class="bonus-table-wrap">
+        <table class="bonus-table">
+          <thead>
+            <tr><th data-i18n="c_amt">累計充值檔位</th><th class="br" data-i18n="bh_rate">贈送比例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="c_start">初始起步</td><td class="br">5%</td></tr>
+            <tr><td>US$10,000</td><td class="br">7%</td></tr>
+            <tr><td>US$50,000</td><td class="br">10%</td></tr>
+            <tr><td>US$100,000</td><td class="br">13%</td></tr>
+            <tr><td>US$200,000</td><td class="br">15%</td></tr>
+            <tr><td>US$500,000</td><td class="br">20%</td></tr>
+          </tbody>
+        </table>
       </div>
+      <div class="bonus-note" data-i18n="c_note">註：比例按代理商累計充值總額達到的最高檔次計算，具體以正式合作條款為準。</div>
+    </div>
     </div>
   </div>
 </section>
@@ -330,61 +357,50 @@ var I18N = {
   tag_sales3:{zh:"對外銷售",ja:"販売",en:"Sales"},
   tag_sales4:{zh:"對外銷售",ja:"販売",en:"Sales"},
   t1_name:{zh:"團隊版",ja:"チーム版",en:"Team"},
-  t1_role:{zh:"團隊自用 · 入門首選",ja:"チーム利用 · 入門向け",en:"Team use · Entry choice"},
+  t1_role:{zh:"團隊資源共享",ja:"チームリソース共有",en:"Team resource sharing"},
   t1_price:{zh:"預存 <b>2,000</b> 美元",ja:"預入 <b>2,000</b> 米ドル",en:"Deposit <b>$2,000</b>"},
-  t1_lead:{zh:"最低啟動成本，五類創作工具全開，滿足自建團隊統一管理成員與積分。",ja:"最低コストで開始でき、5つの制作ツールをすべて利用。チームのメンバーとクレジットを一元管理。",en:"Lowest entry cost with all five creation tools enabled, for teams that want unified member and credit management."},
-  t1_k1:{zh:"線上充值單次 400 美元起；轉賬充值單次 1,000 美元起",ja:"オンライン入金 1回400米ドル〜／振込入金 1回1,000米ドル〜",en:"Online recharge from $400 · wire transfer from $1,000"},
+  t1_lead:{zh:"團隊協作創作，統一管理成員與積分。",ja:"チームで協働制作し、メンバーとクレジットを一元管理。",en:"Collaborative team creation with unified management of members and credits."},
   t1_k2:{zh:"團隊管理員 1 人 · 成員 10 人",ja:"チーム管理者 1人 · メンバー 10人",en:"1 team admin · 10 members"},
-  t1_k3:{zh:"關聯團隊 0 · 無管理後台",ja:"連携チーム 0 · 管理パネルなし",en:"0 linked teams · no admin panel"},
-  t1_k4:{zh:"大額充值加贈（數字錢包轉賬）",ja:"高額入金ボーナス（ウォレット振込）",en:"Large-recharge bonus (wallet transfer)"},
+  t1_k4:{zh:"大額充值贈送積分",ja:"高額入金でクレジット贈呈",en:"Bonus credits for large top-ups"},
   t2_name:{zh:"代理商",ja:"代理店",en:"Agent"},
   t2_role:{zh:"代理分銷 · 成長進階",ja:"代理販売 · 成長向け",en:"Reseller · Growth"},
   t2_price:{zh:"代理費 <b>2,000</b> 美元（不可退）<br>首次預充 <b>5,000</b> 美元積分",ja:"代理手数料 <b>2,000</b>米ドル（返金不可）<br>初回預充 <b>5,000</b>米ドル分クレジット",en:"Agent fee <b>$2,000</b> (non-refundable)<br>First <b>$5,000</b> credit top-up"},
-  t2_lead:{zh:"在團隊版基礎上解鎖代理商管理員與管理後台，可建立並管理關聯團隊。",ja:"チーム版に加えて代理管理者と管理パネルを解放。連携チームの作成・管理も可能。",en:"Unlocks agent admin and the admin panel on top of Team, and can create and manage linked teams."},
-  t2_k1:{zh:"累計充值加贈 + 大額充值加贈（數字錢包轉賬）",ja:"累計入金ボーナス＋高額入金ボーナス（ウォレット振込）",en:"Cumulative recharge bonus + large-recharge bonus (wallet transfer)"},
-  t2_k2:{zh:"代理商管理員 1 人 · 管理後台",ja:"代理管理者 1人 · 管理パネル",en:"1 agent admin · admin panel"},
-  t2_k3:{zh:"不支援線上充值",ja:"オンライン入金不可",en:"No online recharge"},
+  t2_lead:{zh:"提供代理大師工坊與模板市場，可建立並管理關聯團隊。",ja:"エージェント向けマスタースタジオとテンプレート市場を提供し、連携チームの作成・管理に対応。",en:"Provides the agent Master studio and Template market; supports creating and managing linked teams."},
+  t2_k1:{zh:"累計充值達標送積分",ja:"累計入金達成でクレジット贈呈",en:"Credits for cumulative milestones"},
+  t2_k1b:{zh:"大額充值贈送積分",ja:"高額入金でクレジット贈呈",en:"Bonus credits for large top-ups"},
+  t2_k2:{zh:"後台管理關聯團隊",ja:"管理パネルで連携チームを管理",en:"Manage linked teams via admin panel"},
   t3_name:{zh:"CPS推廣",ja:"CPSプロモーション",en:"CPS Promotion"},
   t3_role:{zh:"專屬推廣碼 · 專屬推廣鏈結",ja:"専用プロモコード · 専用プロモリンク",en:"Unique promo code · referral link"},
-  t3_price:{zh:"垂直大V · 行業KOL",ja:"垂直領域インフルエンサー · 業界KOL",en:"Niche influencers · industry KOLs"},
+  t3_price:{zh:"垂直<b>大V</b> · 行業<b>KOL</b>",ja:"垂直領域<b>インフルエンサー</b> · 業界<b>KOL</b>",en:"Niche <b>influencers</b> · industry <b>KOLs</b>"},
   t3_lead:{zh:"配發專屬推廣碼，享專屬空間內累計充值激勵。",ja:"専用プロモコードを発行し、専用スペース内で累計入金インセンティブを提供。",en:"Issues a dedicated promo code; cumulative recharge incentives apply in the dedicated space."},
-  t3_k1:{zh:"支援線上充值 · 空間內激勵",ja:"オンライン入金可 · スペース内報酬",en:"Online recharge · in-space incentives"},
   t3_k2:{zh:"專屬創作空間 · 用戶管理",ja:"専用制作スペース · ユーザー管理",en:"Dedicated creation space · member management"},
   t4_name:{zh:"小白片場聯運",ja:"ミニスタジオ共同運営",en:"Mini Studio Co-operation"},
-  t4_role:{zh:"流量聯運 · 一事一議",ja:"トラフィック連携 · 個別協議",en:"Traffic partnership · custom terms"},
-  t4_price:{zh:"合作方式具體商議",ja:"協議内容は個別調整",en:"Custom cooperation terms"},
-  t4_lead:{zh:"圍繞小白片場與創意出片工具開展聯運合作，需具備現成對口用戶羣與流量，合作模式一事一議。",ja:"ミニスタジオとクリエイティブ動画ツールによる共同運営。既存の属性一致ファン層・トラフィックが必要で、条件は個別協議。",en:"Joint operation via Mini Studio and Creative video tools; requires an existing aligned audience and traffic; terms negotiated case by case."},
+  t4_role:{zh:"流量聯運",ja:"トラフィック連携",en:"Traffic partnership"},
+  t4_price:{zh:"需現成對口用戶羣與流量<br>合作方式具體商議",ja:"既存の属性一致ファン層・トラフィックが必要<br>個別協議ベース",en:"Existing aligned audience and traffic required<br>Negotiated terms"},
+  t4_lead:{zh:"圍繞小白片場與創意出片工具開展聯運合作。",ja:"ミニスタジオとクリエイティブ動画ツールによる共同運営。",en:"Joint operation via Mini Studio and Creative video tools."},
   t4_k1:{zh:"創作工具：小白片場 + 創意出片",ja:"制作ツール：ミニスタジオ＋クリエイティブ動画",en:"Tools: Mini studio + Creative video"},
-  t4_k2:{zh:"需現成對口用戶羣與流量",ja:"既存の属性一致ファン層・トラフィックが必要",en:"Requires existing aligned audience and traffic"},
   t4_k3:{zh:"合作方式具體商議",ja:"個別協議ベース",en:"Negotiated terms"},
   s2_kicker:{zh:"權益對比",ja:"特典比較",en:"Benefits Comparison"},
   s2_sec:{zh:"四檔權益功能對比總表",ja:"4プラン特典比較表",en:"Four-plan benefit comparison"},
   s2_sub:{zh:"按開通條件、充值積分、團隊管理與後台能力橫向對比，便於快速定位差異。",ja:"開設条件、入金、チーム管理、パネル機能を横並びで比較できます。",en:"Compare qualification, recharge, team management and panel capabilities side by side."},
   th_benefit:{zh:"權益項",ja:"特典項目",en:"Benefit"},
   th_t1:{zh:"團隊版",ja:"チーム版",en:"Team"},
-  th_t1_sub:{zh:"預存 2,000 美元",ja:"預入 2,000 米ドル",en:"Deposit $2,000"},
   th_t2:{zh:"代理商",ja:"代理店",en:"Agent"},
-  th_t2_sub:{zh:"代理費 2,000＋預充 5,000 美元",ja:"手数料2,000＋預充5,000米ドル",en:"Fee $2,000 + $5,000 top-up"},
   th_t3:{zh:"CPS推廣",ja:"CPSプロモーション",en:"CPS Promotion"},
-  th_t3_sub:{zh:"X 帳號 3萬粉絲",ja:"Xアカウント 3万フォロワー",en:"X account 30K+ followers"},
   th_t4:{zh:"小白片場聯運",ja:"ミニスタジオ共同運営",en:"Mini Studio Co-operation"},
-  th_t4_sub:{zh:"合作方式具體商議",ja:"個別協議ベース",en:"Custom terms"},
   r_qual:{zh:"權益開通條件",ja:"開設条件",en:"Qualification"},
   r_qual_1:{zh:"預存 2,000 美元",ja:"預入 2,000 米ドル",en:"Deposit $2,000"},
   r_qual_2:{zh:"代理費 2,000 美元（不可退）<br>首次預充 5,000 美元積分",ja:"代理手数料 2,000米ドル（返金不可）<br>初回預充 5,000米ドル分クレジット",en:"Agent fee $2,000 (non-refundable)<br>First $5,000 credit top-up"},
   r_qual_3:{zh:"開通 X 帳號、3萬粉絲、屬性對口",ja:"Xアカウント開設、3万フォロワー、属性一致",en:"Open an X account, 30K+ followers, aligned niche"},
-  r_qual_4:{zh:"合作方式具體商議<br>需現成對口用戶羣與流量",ja:"協議ベース<br>既存の属性一致ファン層・トラフィックが必要",en:"Custom terms<br>Existing aligned audience and traffic required"},
+  r_qual_4:{zh:"需現成對口用戶羣與流量<br>合作方式具體商議",ja:"既存の属性一致ファン層・トラフィックが必要<br>協議ベース",en:"Existing aligned audience and traffic required<br>Custom terms"},
   r_thresh:{zh:"充值門檻",ja:"入金基準",en:"Recharge threshold"},
   r_thresh_1:{zh:"線上單次 400 美元起<br>轉賬單次 1,000 美元起",ja:"オンライン 1回400米ドル〜<br>振込 1回1,000米ドル〜",en:"Online from $400<br>Transfer from $1,000"},
   r_thresh_2:{zh:"轉賬單次 1,000 美元起",ja:"振込 1回1,000米ドル〜",en:"Transfer from $1,000"},
   r_thresh_3:{zh:"線上單次無固定門檻",ja:"オンライン入金に固定基準なし",en:"No fixed online-recharge threshold"},
   r_thresh_4:{zh:"合作方式具體商議",ja:"個別協議ベース",en:"Negotiated terms"},
-  r_online:{zh:"線上充值",ja:"オンライン入金",en:"Online recharge"},
-  yes_support:{zh:"支援",ja:"対応",en:"Supported"},
-  yes_support2:{zh:"支援",ja:"対応",en:"Supported"},
   r_bonus:{zh:"加贈激勵",ja:"入金ボーナス",en:"Recharge bonus"},
-  r_bonus_1:{zh:"大額充值加贈（數字錢包轉賬）",ja:"高額入金ボーナス（仮想通貨ウォレット振込）",en:"Large-recharge bonus (digital-wallet transfer)"},
-  r_bonus_2:{zh:"累計充值激勵 + 大額充值加贈（數字錢包轉賬）",ja:"累計入金インセンティブ＋高額入金ボーナス（ウォレット振込）",en:"Cumulative recharge incentive + large-recharge bonus (wallet transfer)"},
+  r_bonus_1:{zh:"大額充值贈送積分",ja:"高額入金でクレジット贈呈",en:"Bonus credits for large top-ups"},
+  r_bonus_2:{zh:"累計充值達標送積分<br>大額充值贈送積分",ja:"累計入金達成クレジット<br>高額入金クレジット贈呈",en:"Cumulative milestone credits<br>Bonus credits for large top-ups"},
   r_bonus_3:{zh:"空間內累計充值激勵",ja:"スペース内累計入金インセンティブ",en:"In-space cumulative top-up incentive"},
   r_tools:{zh:"創作工具",ja:"制作ツール",en:"Creation tools"},
   tool_1:{zh:"資產庫",ja:"アセットライブラリ",en:"Asset library"},
@@ -414,26 +430,19 @@ var I18N = {
   panel_1:{zh:"專屬空間後台",ja:"専用スペースパネル",en:"Dedicated space panel"},
   panel_2:{zh:"用戶管理",ja:"ユーザー管理",en:"User management"},
   panel_3:{zh:"數據統計",ja:"データ集計",en:"Data analytics"},
-  note:{zh:"<b>提示：</b>關聯團隊均不支援線上充值。各項金額、門檻與權益以平台最新商務政策及正式合作條款為準。",ja:"<b>注意：</b>連携チームはオンライン入金に対応していません。金額・基準・特典は最新の事業方針および正式な契約条件に従います。",en:"<b>Note:</b> Linked teams do not support online recharge. All amounts, thresholds and benefits are subject to the platform's latest business policy and official terms."},
+  note:{zh:"<b>提示：</b>關聯團隊均不支持線上充值。各項金額、門檻與權益以平台最新商務政策及正式合作條款為準。",ja:"<b>注意：</b>連携チームはオンライン入金に対応していません。金額・基準・特典は最新の事業方針および正式な契約条件に従います。",en:"<b>Note:</b> Linked teams do not support online recharge. All amounts, thresholds and benefits are subject to the platform's latest business policy and official terms."},
   s3_kicker:{zh:"充值與積分",ja:"入金とクレジット",en:"Recharge & Credits"},
   s3_sec:{zh:"創作積分充值說明",ja:"制作クレジット入金のご案内",en:"Creation credit recharge"},
-  s3_sub:{zh:"各檔充值方式與激勵不同，核心差異在是否支援線上充值及加贈制度。",ja:"プランごとに入金方法とインセンティブが異なります。主な違いはオンライン入金とボーナス制度です。",en:"Recharge methods and incentives differ by plan; the key difference is online recharge and bonus programs."},
-  chip_online:{zh:"線上充值",ja:"オンライン入金",en:"Online recharge"},
-  chip_online2:{zh:"線上充值",ja:"オンライン入金",en:"Online recharge"},
-  chip_offline:{zh:"轉賬充值",ja:"振込入金",en:"Wire transfer"},
-  chip_transfer:{zh:"轉賬充值",ja:"振込入金",en:"Wire transfer"},
-  chip_400:{zh:"單次 400 美元起",ja:"1回400米ドル〜",en:"from $400"},
-  chip_1000:{zh:"單次 1000 美元起",ja:"1回1,000米ドル〜",en:"from $1,000"},
-  chip_bonus:{zh:"累計充值加贈",ja:"累計入金ボーナス",en:"Cumulative top-up bonus"},
-  chip_big:{zh:"大額充值加贈",ja:"高額入金ボーナス",en:"Large top-up bonus"},
-  chip_inspace:{zh:"空間內累計充值激勵",ja:"スペース内累計入金インセンティブ",en:"In-space cumulative top-up incentive"},
-  r1_desc:{zh:"支援線上充值（單次 400 美元起）與轉賬充值（單次 1,000 美元起）。",ja:"オンライン入金（1回400米ドル〜）と振込入金（1回1,000米ドル〜）に対応。",en:"Supports online recharge (from $400) and wire transfer (from $1,000)."},
-  r2_desc:{zh:"轉賬充值單次 1,000 美元起，不支援線上充值；享累計充值加贈與大額充值加贈（數字錢包轉賬）。",ja:"振込入金 1回1,000米ドル〜。オンライン入金不可。累計入金ボーナスと高額入金ボーナス（ウォレット振込）を適用。",en:"Wire transfer from $1,000; no online recharge; cumulative top-up bonus plus large-recharge bonus (digital-wallet transfer)."},
-  r3_desc:{zh:"支援線上充值，專屬創作空間內享累計充值激勵制度。",ja:"オンライン入金に対応。専用制作スペースで累計入金インセンティブ。",en:"Online recharge supported; cumulative recharge incentives apply in the dedicated creation space."},
-  chip_negotiate:{zh:"具體商議",ja:"個別協議",en:"Negotiated"},
-  chip_audience:{zh:"現成對口用戶羣與流量",ja:"属性一致ファン層・トラフィック",en:"Aligned audience & traffic"},
-  chip_studio:{zh:"小白片場 + 創意出片",ja:"ミニスタジオ＋クリエイティブ動画",en:"Mini studio + Creative video"},
-  r4_desc:{zh:"合作方式具體商議；需具備現成對口用戶羣與流量，開放小白片場與創意出片工具。",ja:"協議内容は個別調整。既存の属性一致ファン層・トラフィックが必要で、ミニスタジオとクリエイティブ動画を提供。",en:"Terms negotiated case by case; requires an existing aligned audience and traffic; provides Mini studio and Creative video tools."},
+  bonus_title:{zh:"大額充值贈送積分",ja:"高額入金クレジット贈呈",en:"Bonus credits for large top-ups"},
+  bonus_sub:{zh:"充值額達到對應檔次，即按該檔比例贈送積分。",ja:"入金額が該当档位に達すると、その档位の率でクレジットを贈呈します。",en:"Once the top-up amount reaches a tier, credits are granted at that tier's rate."},
+  bonus_note:{zh:"註：比例按充值額達到的最高檔次計算，具體以正式合作條款為準。",ja:"注：率は到達した最高档位に基づきます。詳細は正式提携条件をご確認ください。",en:"Note: the rate follows the highest tier reached by the top-up amount; formal terms prevail."},
+  bh_amt:{zh:"充值額度（美元）",ja:"入金額（米ドル）",en:"Top-up amount (USD)"},
+  bh_rate:{zh:"贈送比例",ja:"贈呈率",en:"Bonus rate"},
+  c_title:{zh:"代理商累計充值達標送積分",ja:"代理店：累計入金達成クレジット贈呈",en:"Agent: cumulative milestone credits"},
+  c_sub:{zh:"代理商累計充值總額達到對應檔次，即按該檔比例贈送積分。",ja:"代理店の累計入金総額が該当档位に達すると、その档位の率でクレジットを贈呈します。",en:"For agents, once cumulative top-ups reach a tier, credits are granted at that tier's rate."},
+  c_amt:{zh:"累計充值檔位",ja:"累計入金档位",en:"Cumulative top-up tier"},
+  c_start:{zh:"初始起步",ja:"初期基準",en:"Starting base"},
+  c_note:{zh:"註：比例按代理商累計充值總額達到的最高檔次計算，具體以正式合作條款為準。",ja:"注：率は代理店の累計入金総額が到達した最高档位に基づきます。詳細は正式提携条件をご確認ください。",en:"Note: the rate follows the highest cumulative tier reached by the agent; formal terms prevail."},
   footer:{zh:"商務合作模式權益展示",ja:"ビジネス提携特典",en:"Business Partnership Benefits"},
   footer2:{zh:"團隊版 / 代理商 / CPS推廣 / 小白片場聯運",ja:"チーム版 / 代理店 / CPSプロモーション / ミニスタジオ共同運営",en:"Team / Agent / CPS Promotion / Mini Studio Co-operation"},
   cs_title:{zh:"聯繫客服",ja:"サポートに連絡",en:"Contact Support"}
