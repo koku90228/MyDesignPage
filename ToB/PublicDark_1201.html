@@ -100,6 +100,11 @@ tbody tr:nth-child(even) td{background:#FCFCFE}
 .bonus-table td{padding:10px 14px;border:1px solid #EEDFA6;font-size:14px;color:var(--ink-2);word-break:break-word}
 .bonus-table tbody tr:nth-child(even) td{background:#FFFDF7}
 .bonus-table td.br{text-align:right;font-weight:800;color:var(--brand-deep);font-size:15px;white-space:nowrap}
+.bonus-table th,
+.bonus-table td,
+.bonus-table th.br,
+.bonus-table td.br{text-align:center;vertical-align:middle}
+
 @media(max-width:640px){
   .bonus{padding:14px 12px}
   .bonus-head{margin-bottom:10px}
@@ -299,12 +304,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
             <tr><th data-i18n="bh_amt">充值額度（美元）</th><th class="br" data-i18n="bh_rate">贈送比例</th></tr>
           </thead>
           <tbody>
-            <tr><td>US$1,000</td><td class="br">2%</td></tr>
-            <tr><td>US$5,000</td><td class="br">5%</td></tr>
-            <tr><td>US$10,000</td><td class="br">8%</td></tr>
-            <tr><td>US$20,000</td><td class="br">10%</td></tr>
-            <tr><td>US$50,000</td><td class="br">12%</td></tr>
-            <tr><td>US$100,000</td><td class="br">15%</td></tr>
+            <tr><td>$1,000</td><td class="br">2%</td></tr>
+            <tr><td>$5,000</td><td class="br">5%</td></tr>
+            <tr><td>$10,000</td><td class="br">8%</td></tr>
+            <tr><td>$20,000</td><td class="br">10%</td></tr>
+            <tr><td>$50,000</td><td class="br">12%</td></tr>
+            <tr><td>$100,000</td><td class="br">15%</td></tr>
           </tbody>
         </table>
       </div>
@@ -322,11 +327,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
           </thead>
           <tbody>
             <tr><td data-i18n="c_start">初始起步</td><td class="br">5%</td></tr>
-            <tr><td>US$10,000</td><td class="br">7%</td></tr>
-            <tr><td>US$50,000</td><td class="br">10%</td></tr>
-            <tr><td>US$100,000</td><td class="br">13%</td></tr>
-            <tr><td>US$200,000</td><td class="br">15%</td></tr>
-            <tr><td>US$500,000</td><td class="br">20%</td></tr>
+            <tr><td>$10,000</td><td class="br">7%</td></tr>
+            <tr><td>$50,000</td><td class="br">10%</td></tr>
+            <tr><td>$100,000</td><td class="br">13%</td></tr>
+            <tr><td>$200,000</td><td class="br">15%</td></tr>
+            <tr><td>$500,000</td><td class="br">20%</td></tr>
           </tbody>
         </table>
       </div>
@@ -448,7 +453,7 @@ var I18N = {
   bh_rate:{zh:"贈送比例",ja:"贈呈率",en:"Bonus rate"},
   c_title:{zh:"代理商累計充值達標送積分",ja:"代理店：累計入金達成クレジット贈呈",en:"Agent: cumulative milestone credits"},
   c_sub:{zh:"代理商累計充值總額達到對應檔次，即按該檔比例贈送積分。",ja:"代理店の累計入金総額が該当档位に達すると、その档位の率でクレジットを贈呈します。",en:"For agents, once cumulative top-ups reach a tier, credits are granted at that tier's rate."},
-  c_amt:{zh:"累計充值檔位",ja:"累計入金档位",en:"Cumulative top-up tier"},
+  c_amt:{zh:"累計充值檔位（美元）",ja:"累計入金額（米ドル）",en:"Cumulative top-up tier (USD)"},
   c_start:{zh:"初始起步",ja:"初期基準",en:"Starting base"},
   c_note:{zh:"註：比例按代理商累計充值總額達到的最高檔次計算，具體以正式合作條款為準。",ja:"注：率は代理店の累計入金総額が到達した最高档位に基づきます。詳細は正式提携条件をご確認ください。",en:"Note: the rate follows the highest cumulative tier reached by the agent; formal terms prevail."},
   footer:{zh:"商務合作模式權益展示",ja:"ビジネス提携特典",en:"Business Partnership Benefits"},
